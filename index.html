@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ujian Akhir Semester 2 KMG 2026</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:radial-gradient(circle at top left,#277a35,transparent 40%),linear-gradient(135deg,#071d0c,#104b20,#062b12);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;color:#1f2937}
+.container{background:rgba(255,255,255,.98);width:100%;max-width:850px;padding:35px;border-radius:24px;box-shadow:0 25px 70px rgba(0,0,0,.35);animation:appear .5s ease}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.page{display:none}.page.active{display:block}
+.logo{width:75px;height:75px;background:linear-gradient(135deg,#16a34a,#064e3b);color:white;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:bold;margin:0 auto 22px;box-shadow:0 8px 20px rgba(22,163,74,.3)}
+h1,h2{color:#14532d;text-align:center;margin-bottom:18px}h1{font-size:30px;font-weight:800}
+p{text-align:center;color:#64748b;line-height:1.8;margin-bottom:20px}
+button{border:none;padding:14px 20px;border-radius:11px;background:linear-gradient(135deg,#22c55e,#15803d);color:white;font-size:14px;font-weight:700;cursor:pointer;transition:.25s}
+button:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(21,128,61,.25)}button:active{transform:scale(.98)}
+.main-btn{width:100%;margin-top:15px}.secondary-btn{background:#64748b}
+input[type="text"]{width:100%;padding:16px;border:2px solid #e2e8f0;border-radius:12px;font-size:16px;margin:15px 0;text-transform:uppercase;outline:none;transition:.2s}
+input[type="text"]:focus{border-color:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.12)}
+.question-info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:15px;background:#f0fdf4;border-radius:12px;color:#166534;font-weight:700;font-size:14px;margin-bottom:15px}
+.progress-container{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin-bottom:20px}
+.progress-bar{height:100%;background:linear-gradient(90deg,#22c55e,#15803d);width:0%;transition:.3s}
+.number-list{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin:20px 0}
+.number-list button{padding:10px 3px;background:#e2e8f0;color:#334155;border-radius:8px}
+.number-list button.answered{background:#16a34a;color:white}.number-list button.current{outline:3px solid #14532d;background:#bbf7d0;color:#14532d}
+.question{background:#f8fafc;border:1px solid #e2e8f0;padding:25px;border-radius:16px;margin-bottom:20px}
+.question h3{color:#1e293b;font-size:19px;margin-bottom:22px;line-height:1.6}
+.question-image{display:none;width:100%;max-width:100%;height:auto;max-height:520px;object-fit:contain;margin:0 auto 22px;border-radius:12px;background:#fff}.question-image.visible{display:block}
+.image-error{display:none;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px;margin:0 0 18px;text-align:center;font-size:13px;line-height:1.5}
+.option{display:flex;align-items:center;gap:12px;padding:15px;border:2px solid #e2e8f0;border-radius:11px;margin:11px 0;cursor:pointer;background:white;transition:.2s;color:#334155}
+.option:hover{border-color:#22c55e;background:#f0fdf4}.option:has(input:checked){border-color:#16a34a;background:#dcfce7;color:#14532d;font-weight:700}
+.option input{accent-color:#16a34a;width:18px;height:18px;cursor:pointer}
+.navigation{display:flex;gap:12px}.navigation button{flex:1}
+.submit-btn{background:linear-gradient(135deg,#15803d,#14532d);margin-top:18px}
+.error{color:#dc2626;text-align:center;margin-top:10px;font-size:14px}
+.result{text-align:center;padding:20px 0}.score-circle{width:150px;height:150px;margin:25px auto;border-radius:50%;background:linear-gradient(135deg,#22c55e,#14532d);display:flex;align-items:center;justify-content:center;flex-direction:column;color:white;box-shadow:0 12px 30px rgba(22,163,74,.25)}
+.score-circle strong{font-size:42px}.score-circle span{font-size:13px}
+.result-detail{background:#f0fdf4;padding:18px;border-radius:13px;margin-top:20px;line-height:2;color:#166534}
+.footer{text-align:center;margin-top:25px;font-size:12px;color:#94a3b8}
+@media(max-width:550px){.container{padding:22px 17px}h1{font-size:24px}.number-list{grid-template-columns:repeat(6,1fr)}.question{padding:17px}.navigation button{padding:12px 5px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="page active" id="welcomePage">
+    <div class="logo">KMG</div><h1>SELAMAT DATANG!</h1>
+    <p><b>UJIAN KOMPUTER AKHIR SEMESTER 2 KMG</b><br><br>Baca dengan teliti ya kasep, Jangan lupa baca doa, dan Pilih jawaban yang menurut kamu benar.<br><br>Si Rafa kakanya cantik.. Semoga dapat hasil yang terbaik!</p>
+    <button class="main-btn" onclick="showPage('loginPage')">MULAI UJIAN →</button>
+  </div>
+  <div class="page" id="loginPage">
+    <div class="logo">KMG</div><h2>IDENTITAS PESERTA</h2><p>Masukkan kode peserta untuk membuka soal ujian.</p>
+    <input type="text" id="participantCode" placeholder="MASUKKAN KODE PESERTA" autocomplete="off">
+    <button class="main-btn" onclick="startExam()">MASUK KE UJIAN →</button><div class="error" id="errorMessage"></div>
+    <button class="main-btn secondary-btn" onclick="showPage('welcomePage')">← KEMBALI</button>
+  </div>
+  <div class="page" id="examPage">
+    <h2>SESI 1</h2><div class="question-info"><span id="examType"></span><span id="questionCounter"></span></div>
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="number-list" id="numberList"></div>
+    <div class="question"><h3 id="questionText"></h3><img id="questionImage" class="question-image" alt="Gambar soal"><div id="imageError" class="image-error"></div><div id="options"></div></div>
+    <div class="navigation"><button onclick="previousQuestion()">← SEBELUMNYA</button><button onclick="nextQuestion()">SELANJUTNYA →</button></div>
+    <button class="main-btn submit-btn" onclick="submitExam()">LANJUT SESI 2</button>
+  </div>
+  <div class="page" id="finalExamPage">
+    <h2>SESI 2</h2><p>Hati-hati dalam mengerjakan!</p>
+    <div class="question-info"><span id="finalExamType"></span><span id="finalQuestionCounter"></span></div>
+    <div class="progress-container"><div class="progress-bar" id="finalProgressBar"></div></div>
+    <div class="number-list" id="finalNumberList"></div>
+    <div class="question"><h3 id="finalQuestionText"></h3><div id="finalOptions"></div></div>
+    <div class="navigation"><button onclick="previousFinalQuestion()">← SEBELUMNYA</button><button onclick="nextFinalQuestion()">SELANJUTNYA →</button></div>
+    <button class="main-btn submit-btn" onclick="submitFinalExam()">KUMPULKAN</button>
+  </div>
+  <div class="page" id="resultPage">
+    <div class="result"><div class="logo">✓</div><h1>UJIAN SELESAI!</h1><p>Terima kasih telah mengikuti ujian.</p>
+      <div class="score-circle"><strong id="score">0</strong><span>NILAI</span></div><h2 id="resultName"></h2>
+      <div class="result-detail"><p id="resultCorrect"></p><p id="resultWrong"></p><p id="resultAnswered"></p><p id="resultEmpty"></p></div>
+      <p style="margin-top:20px">Ka Khansa makan durian.. Mohon bersabar ini ujian..</p>
+    </div>
+  </div>
+  <div class="footer">© 2026 UJIAN KOMPUTER AKHIR SEMESTER 2 KMG</div>
+</div>
+<script>
+// =====================================================
+// AREA EDIT SOAL: GANTI TEKS SOAL, PILIHAN, DAN KUNCI.
+// 30 SOAL UTAMA: pertanyaan/pilihan sama untuk semua peserta,
+// tetapi kunci jawaban ditetapkan masing-masing di examData.
+// 5 SOAL TERAKHIR: teks, pilihan, dan kunci berbeda per peserta.
+// Format pilihan: {A:"teks pilihan", B:"teks pilihan", C:"...", D:"..."}
+// =====================================================
+
+// SOAL UTAMA BERSAMA (edit 30 soal ini satu kali)
+const mainQuestions = [
+  {question:"Pernyataan manakah yang paling sesuai dengan 'coding'?", options:{A:"Proses membuat website",B:"Proses menyalakan komputer",C:"Cara membuat website",D:"Cara menyalakan komputer"}},
+  {question:"Software manakah yang digunakan programmer untuk coding?", options:{A:"Visual Studio Code",B:"Adobe Photoshop",C:"Adobe Illustrator",D:"Canva"}},
+  {question:"Kepanjangan dari VS Code adalah?", options:{A:"Visual Studio Code",B:"Vitri Shamrel Code",C:"Vaycane Studio Code",D:"Vakyu Studio Code"}},
+  {question:"Spesifikasi laptop manakah yang mampu untuk menjalankan coding berat?", options:{A:"Intel Celeron 2th, Ram 2Gb",B:"Intel I9 14th, Ram 32Gb",C:"AMD A4, Ram 4Gb",D:"Intel Inside 2th, Ram 4Gb"}},
+  {question:"Manakah yang termasuk software programmer (Coding Software)?", options:{A:"Phyton, Javascript, VS Code",B:"Phyton, Canva, Javanese",C:"Javascript, Javana, Photoshop",D:"Javascript, Ms. Excel, Jawascript"}},
+  {question:"Apa nama software di bawah ini?", image:"./images/Gambar6.jpg", options:{A:"Photoshop",B:"Javascript",C:"Visual Studio Code",D:"Canva"}},
+  {question:"Jika file memiliki logo seperti di gambar, berjenis apakah file tersebut?", image:"./images/Gambar7.png", options:{A:".rar",B:"website / PDF / .html",C:".docx",D:"jpg"}},
+  {question:"Manakah yang termasuk 'Coding Software'?", image:"./images/Gambar8.png", options:{A:"1 dan 2",B:"3 dan 2",C:"1 dan 3",D:"3 dan 4"}},
+  {question:"Berikut adalah 'Coding Software', kecuali?", image:"./images/Gambar9.png", options:{A:"1",B:"2",C:"3",D:"4"}},
+  {question:"Siapakah nama tokoh di bawah ini?", image:"./images/Gambar10.png", options:{A:"Soedirman",B:"W. R. Soepratman",C:"Laksamana Maeda",D:"Mama Ghufron"}},
+  {question:"Isi teks soal utama nomor 11 di sini", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 12 di sini", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 13 di sini", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 14 di sini", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 15 di sini", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 16 di sini", image:"", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 17 di sini", image:"", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 18 di sini", image:"", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 19 di sini", image:"", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 20 di sini", image:"", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 21 di sini", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 22 di sini", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 23 di sini", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 24 di sini", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 25 di sini", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 26 di sini", image:"", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 27 di sini", image:"", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 28 di sini", image:"", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 29 di sini", image:"", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}},
+  {question:"Isi teks soal utama nomor 30 di sini", image:"", options:{A:"Isi pilihan A",B:"Isi pilihan B",C:"Isi pilihan C",D:"Isi pilihan D"}}
+];
+
+// SOAL TERAKHIR KHUSUS TIAP PESERTA: ubah pertanyaan, pilihan, dan kunci di sini.
+const examData = {
+  FAWWAZ: {
+    name:"FAWWAZ",
+    answers:["A","A","A","B","A","C","B","C","A","D","B","C","A","A","D","B","C","D","D","B","A","A","B","C","D","D","C","B","A","D"],
+    finalQuestions:[
+      {question:"FAWWAZ - isi soal terakhir nomor 1",options:{A:"Pilihan A",B:"Pilihan B"},answer:"A"},
+      {question:"FAWWAZ - isi soal terakhir nomor 2",options:{A:"Pilihan A",B:"Pilihan B"},answer:"A"},
+      {question:"FAWWAZ - isi soal terakhir nomor 3",options:{A:"Pilihan A",B:"Pilihan B"},answer:"A"},
+      {question:"FAWWAZ - isi soal terakhir nomor 4",options:{A:"Pilihan A",B:"Pilihan B"},answer:"B"},
+      {question:"FAWWAZ - isi soal terakhir nomor 5",options:{A:"Pilihan A",B:"Pilihan B"},answer:"A"}
+    ]
+  },
+  FARZAN: {
+    name:"FARZAN",
+    answers:["A","A","A","B","A","C","B","C","A","D","B","C","A","A","D","B","C","D","D","B","A","A","B","C","D","D","C","B","A","D"],
+    finalQuestions:[
+      {question:"FARZAN - isi soal terakhir nomor 1",options:{A:"Pilihan A",B:"Pilihan B"},answer:"B"},
+      {question:"FARZAN - isi soal terakhir nomor 2",options:{A:"Pilihan A",B:"Pilihan B"},answer:"A"},
+      {question:"FARZAN - isi soal terakhir nomor 3",options:{A:"Pilihan A",B:"Pilihan B"},answer:"A"},
+      {question:"FARZAN - isi soal terakhir nomor 4",options:{A:"Pilihan A",B:"Pilihan B"},answer:"A"},
+      {question:"FARZAN - isi soal terakhir nomor 5",options:{A:"Pilihan A",B:"Pilihan B"},answer:"B"}
+    ]
+  },
+  HABIBIE: {
+    name:"HABIBIE",
+    answers:["A","A","A","B","A","C","B","C","A","D","B","C","A","A","D","B","C","D","D","B","A","A","B","C","D","D","C","B","A","D"],
+    finalQuestions:[
+      {question:"HABIBIE - isi soal terakhir nomor 1",options:{A:"Pilihan A",B:"Pilihan B"},answer:"A"},
+      {question:"HABIBIE - isi soal terakhir nomor 2",options:{A:"Pilihan A",B:"Pilihan B"},answer:"B"},
+      {question:"HABIBIE - isi soal terakhir nomor 3",options:{A:"Pilihan A",B:"Pilihan B"},answer:"B"},
+      {question:"HABIBIE - isi soal terakhir nomor 4",options:{A:"Pilihan A",B:"Pilihan B"},answer:"A"},
+      {question:"HABIBIE - isi soal terakhir nomor 5",options:{A:"Pilihan A",B:"Pilihan B"},answer:"A"}
+    ]
+  }
+};
+
+// =====================================================
+let currentExam="",currentQuestion=0,answers=[],finalAnswers=[],currentFinalQuestion=0;
+function showPage(pageId){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(pageId).classList.add("active")}
+function startExam(){
+  const code=document.getElementById("participantCode").value.trim().toUpperCase();
+  const error=document.getElementById("errorMessage");
+  if(!examData[code]){error.innerText="Kode peserta tidak dikenali. Gunakan FAWWAZ, FARZAN, atau HABIBIE.";return}
+  currentExam=code;currentQuestion=0;answers=Array(30).fill(null);error.innerText="";
+  document.getElementById("examType").innerText=examData[code].name;
+  showPage("examPage");displayQuestion();
+}
+function displayQuestion(){
+  const q=mainQuestions[currentQuestion];
+  document.getElementById("questionCounter").innerText=`SOAL ${currentQuestion+1} / 30`;
+  document.getElementById("questionText").innerText=`No. ${currentQuestion+1}: ${q.question}`;
+  const questionImage=document.getElementById("questionImage");
+  const imageError=document.getElementById("imageError");
+  imageError.style.display="none";
+  imageError.textContent="";
+  questionImage.onload=()=>{imageError.style.display="none";};
+  questionImage.onerror=()=>{
+    questionImage.classList.remove("visible");
+    imageError.textContent="Gambar tidak dapat dimuat. Periksa folder images, nama file, dan ekstensi gambar di repository GitHub.";
+    imageError.style.display="block";
+  };
+  if(q.image){
+    // Path relatif terhadap lokasi file HTML, aman untuk GitHub Pages project site.
+    const imagePath=q.image.trim().replace(/^\/+/,"");
+    questionImage.src=new URL(imagePath,document.baseURI).href;
+    questionImage.classList.add("visible");
+  }else{
+    questionImage.removeAttribute("src");
+    questionImage.classList.remove("visible");
+    imageError.style.display="none";
+  }
+  renderOptions(q.options,"options","answer",answers[currentQuestion],choice=>{answers[currentQuestion]=choice;updateNumberList()});
+  document.getElementById("progressBar").style.width=((currentQuestion+1)/30*100)+"%";
+  updateNumberList();
+}
+function renderOptions(options,containerId,inputName,selected,onChange){
+  const container=document.getElementById(containerId);container.innerHTML="";
+  Object.entries(options).forEach(([key,text])=>{
+    const label=document.createElement("label");label.className="option";
+    const radio=document.createElement("input");radio.type="radio";radio.name=inputName;radio.value=key;radio.checked=selected===key;
+    radio.addEventListener("change",()=>onChange(key));
+    const span=document.createElement("span");span.textContent=`${key}. ${text}`;
+    label.append(radio,span);container.appendChild(label);
+  });
+}
+function updateNumberList(){
+  const list=document.getElementById("numberList");list.innerHTML="";
+  for(let i=0;i<30;i++){const btn=document.createElement("button");btn.textContent=i+1;
+    if(answers[i]!==null)btn.classList.add("answered");if(i===currentQuestion)btn.classList.add("current");
+    btn.onclick=()=>{currentQuestion=i;displayQuestion()};list.appendChild(btn)}
+}
+function previousQuestion(){if(currentQuestion>0){currentQuestion--;displayQuestion()}}
+function nextQuestion(){if(currentQuestion<29){currentQuestion++;displayQuestion()}}
+function startFinalExam(){currentFinalQuestion=0;finalAnswers=Array(5).fill(null);document.getElementById("finalExamType").innerText=examData[currentExam].name;showPage("finalExamPage");displayFinalQuestion()}
+function displayFinalQuestion(){
+  const q=examData[currentExam].finalQuestions[currentFinalQuestion];
+  document.getElementById("finalQuestionCounter").innerText=`SOAL ${currentFinalQuestion+1} / 5`;
+  document.getElementById("finalQuestionText").innerText=q.question;
+  renderOptions(q.options,"finalOptions","finalAnswer",finalAnswers[currentFinalQuestion],choice=>{finalAnswers[currentFinalQuestion]=choice;updateFinalNumberList()});
+  document.getElementById("finalProgressBar").style.width=((currentFinalQuestion+1)/5*100)+"%";
+  updateFinalNumberList();
+}
+function updateFinalNumberList(){
+  const list=document.getElementById("finalNumberList");list.innerHTML="";
+  for(let i=0;i<5;i++){const btn=document.createElement("button");btn.textContent=i+1;
+    if(finalAnswers[i]!==null)btn.classList.add("answered");if(i===currentFinalQuestion)btn.classList.add("current");
+    btn.onclick=()=>{currentFinalQuestion=i;displayFinalQuestion()};list.appendChild(btn)}
+}
+function previousFinalQuestion(){if(currentFinalQuestion>0){currentFinalQuestion--;displayFinalQuestion()}}
+function nextFinalQuestion(){if(currentFinalQuestion<4){currentFinalQuestion++;displayFinalQuestion()}}
+function submitExam(){
+  const unanswered=answers.filter(a=>a===null).length;
+  if(unanswered){alert(`Masih ada ${unanswered} soal utama yang belum dijawab. Selesaikan semua 30 soal terlebih dahulu.`);return}
+  startFinalExam();
+}
+function submitFinalExam(){
+  const unanswered=finalAnswers.filter(a=>a===null).length;
+  if(unanswered){alert(`Masih ada ${unanswered} soal terakhir yang belum dijawab.`);return}
+  // Langsung proses penilaian setelah semua soal dijawab.
+  const mainKeys=examData[currentExam].answers;
+  const finalKeys=examData[currentExam].finalQuestions.map(q=>q.answer);
+  if(mainKeys.length!==30 || finalKeys.length!==5){alert("Data kunci penilaian belum lengkap. Periksa konfigurasi soal.");return}
+  const correctMain=answers.filter((a,i)=>a===mainKeys[i]).length;
+  const correctFinal=finalAnswers.filter((a,i)=>a===finalKeys[i]).length;
+  const wrongMain=30-correctMain,wrongFinal=5-correctFinal;
+  const score=Math.round((correctMain/30)*75+(correctFinal/5)*25);
+  document.getElementById("score").innerText=score;
+  document.getElementById("resultName").innerText=examData[currentExam].name;
+  document.getElementById("resultCorrect").innerText=`Sesi 1: ${correctMain}/30 benar`;
+  document.getElementById("resultAnswered").innerText=`Sesi 2: ${correctFinal}/5 benar`;
+  showPage("resultPage");
+}
+</script>
+</body>
+</html>
